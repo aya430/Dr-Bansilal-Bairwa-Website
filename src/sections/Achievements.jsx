@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ZoomIn, ExternalLink, Trophy, BadgeCheck } from 'lucide-react';
 import { achievements, certifications } from '../data/achievements';
 import { SectionHead, Reveal, useApp } from '../components/ui';
+import AwardArt from '../components/AwardArt';
 import { formatDate, img } from '../utils/helpers';
 
 export default function Achievements() {
@@ -16,7 +17,7 @@ export default function Achievements() {
     <section id="achievements" className="section">
       <div className="container">
         <SectionHead title={<>Honours & <span className="grad-text">Awards</span></>}
-          sub="Click any certificate for a full-screen preview; use the download button there to save it." />
+          sub="Recognition for research papers, posters and academic work." />
         <Reveal className="filters" role="group" aria-label="Filter awards" style={{ marginBottom: 20 }}>
           <button className="filter-chip" aria-pressed={!cat} onClick={() => setCat('')}>All<span className="count">{achievements.length}</span></button>
           {cats.map((c) => <button key={c} className="filter-chip" aria-pressed={cat === c} onClick={() => setCat(cat === c ? '' : c)}>{c}</button>)}
@@ -25,11 +26,11 @@ export default function Achievements() {
           {list.map((a, i) => (
             <Reveal key={a.id} delay={(i % 3) * 0.05} className="card hover award-card">
               {a.image ? (
-                <button className={`award-thumb${a.fit === 'contain' ? ' contain' : ''}`} onClick={() => openLightbox(gal, gal.findIndex((g) => g.image === a.image))} aria-label={`View certificate: ${a.title}, ${a.by}`}>
+                <button className={`award-thumb${a.fit === 'contain' ? ' contain' : ''}`} onClick={() => openLightbox(gal, gal.findIndex((g) => g.image === a.image))} aria-label={`View image: ${a.title}, ${a.by}`}>
                   <img src={img(a.image, true)} alt="" loading="lazy" width="560" height="420" />
                   <span className="zoom" aria-hidden="true"><ZoomIn size={16} /></span>
                 </button>
-              ) : (
+              ) : a.art ? <AwardArt name={a.art} year={a.date} /> : (
                 <div className="award-ph" aria-hidden="true"><Trophy size={44} /><span>{a.date}</span></div>
               )}
               <div className="award-body">
