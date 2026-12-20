@@ -218,3 +218,20 @@ h1, h2, h3, h4 { letter-spacing: 0; }
 .uc-ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-text); }
 .award-ph { aspect-ratio: 4 / 3; display: grid; place-items: center; align-content: center; gap: 8px; background: linear-gradient(135deg, #0040bf, #1d6ff2); color: #fde68a; border-bottom: 1px solid var(--border); }
 .award-ph span { color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 22px; }
+
+/* Animated award illustrations (shown instead of certificate scans) */
+.award-art { gap: 4px; padding: 14px; overflow: hidden; }
+.award-art svg { width: 100%; max-width: 320px; height: auto; fill: none; stroke: #dbe8ff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.award-art .gold { stroke: #fde68a; }
+.award-art circle.gold { fill: #fde68a; }
+.award-art .ink { stroke: #0040bf; stroke-width: 2.5; }
+.award-art .art-spin, .award-art .art-pulse { transform-box: fill-box; transform-origin: center; }
+.award-art .art-spin { animation: art-spin 12s linear infinite; }
+.award-art .art-pulse { animation: art-pulse 2.4s ease-in-out infinite; }
+.award-art .art-flow { stroke-dasharray: 10 10; animation: art-flow 1.2s linear infinite; }
+.award-art .art-ion { animation: art-ion 3.4s ease-in-out infinite alternate; }
+@keyframes art-spin { to { transform: rotate(360deg); } }
+@keyframes art-pulse { 50% { transform: scale(1.3); } }
+@keyframes art-flow { to { stroke-dashoffset: -20; } }
+@keyframes art-ion { to { transform: translateX(92px); } }
+@media (prefers-reduced-motion: reduce) { .award-art * { animation: none !important; } }
